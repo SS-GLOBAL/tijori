@@ -1,131 +1,371 @@
+
 <!doctype html>
-<html lang="hi">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0A6B73">
-<title>मेरी तिजोरी</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;800&display=swap">
-<link rel="stylesheet" href="style.css">
+<meta name="theme-color" content="#0A1226">
+<title>SS GLOBAL</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<script>
+try{
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
+ document.documentElement.className='splash';
+}catch(e){}
+</script>
+
+<style>
+:root{
+ color-scheme:dark;box-sizing:border-box;
+ --bg:#0A1226;--panel:#101C32;--line:rgba(232,192,106,.22);
+ --gold:#F2C14E;--text:#EEF1F7;--muted:#98A5C0;
+ padding-top:env(safe-area-inset-top,0px);
+ padding-bottom:env(safe-area-inset-bottom,0px)
+}
+*,*::before,*::after{box-sizing:inherit}
+html{background:var(--bg);scroll-behavior:smooth}
+body{
+ margin:0;font-family:Poppins,system-ui,sans-serif;color:var(--text);
+ background:radial-gradient(120% 60% at 50% 0%,#1A2B52 0%,var(--bg) 62%) no-repeat,var(--bg);
+ line-height:1.6;min-height:100vh
+}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+header,main,footer{width:min(100% - 36px,1180px);margin:auto}
+header{
+ display:flex;align-items:center;gap:12px;padding:20px 0;
+ border-bottom:1px solid var(--line);flex-wrap:wrap
+}
+header svg{width:44px;height:44px;flex-shrink:0}
+header span{font-weight:700;letter-spacing:.06em}
+#splash{
+ display:none;position:fixed;inset:0;z-index:50;place-items:center;
+ background:radial-gradient(circle at 50% 45%,#1B2C50 0%,#0A1226 70%);
+ transition:opacity .8s ease,visibility .8s;cursor:pointer;
+ padding-top:env(safe-area-inset-top,0px);
+ padding-bottom:env(safe-area-inset-bottom,0px)
+}
+html.splash #splash{display:grid}
+#splash.out{opacity:0;visibility:hidden}
+#logo{width:min(80vw,400px);height:auto;aspect-ratio:1;opacity:0;
+ filter:drop-shadow(0 0 40px rgba(242,193,78,.18))}
+#skip{position:absolute;bottom:calc(28px + env(safe-area-inset-bottom,0px));
+ left:0;right:0;text-align:center;font-size:12px;color:var(--muted);opacity:.6}
+html.splash:not(.ready) main,html.splash:not(.ready) header,html.splash:not(.ready) footer{opacity:0}
+.ready main,.ready header,.ready footer{animation:rise .9s .1s both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hero{padding:75px 0 55px}
+.eyebrow{font-size:.72rem;letter-spacing:.22em;color:var(--gold);font-weight:600}
+h1{font-size:clamp(2.5rem,8vw,5rem);line-height:1.08;margin:14px 0 18px;font-weight:700}
+.hero h1{max-width:850px}
+.hero p,.page-intro{font-size:1.08rem;color:var(--muted);max-width:680px}
+h2{font-size:1.5rem;margin:40px 0 16px}
+.navlinks{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+.navlinks button,.action{
+ background:transparent;color:var(--muted);border:1px solid transparent;
+ padding:9px 12px;border-radius:8px
+}
+.navlinks button:hover,.navlinks button.active{
+ color:var(--gold);border-color:var(--line);background:#ffffff05
+}
+.action.primary{background:var(--gold);color:#151515;font-weight:700}
+.action.outline{border-color:var(--line);color:var(--text)}
+.header-actions{display:flex;gap:8px}
+.platform{padding:30px 0}
+.platform-head{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap}
+.platform-head h2{margin:0}
+.platform-head p{color:var(--muted)}
+.platform-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.product-card{
+ background:linear-gradient(145deg,#111f36,#0c1729);
+ border:1px solid var(--line);border-radius:14px;padding:22px;min-width:0;
+ transition:border-color .2s,transform .2s
+}
+.product-card:hover{border-color:#80652c;transform:translateY(-2px)}
+.product-icon{
+ width:46px;height:46px;display:grid;place-items:center;
+ border:1px solid var(--line);border-radius:12px;color:var(--gold);
+ font-size:22px;margin-bottom:16px
+}
+.product-card h3{margin:0 0 7px;font-size:1.05rem}
+.product-card p{margin:0 0 15px;color:var(--muted);font-size:.9rem}
+.product-meta{color:var(--gold);font-size:.7rem;letter-spacing:.12em}
+.product-card button{margin-top:10px}
+.library-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
+.library-tabs button{
+ background:#101c32;border:1px solid var(--line);
+ color:var(--muted);border-radius:30px;padding:8px 14px
+}
+.library-tabs button.active{background:var(--gold);color:#101010}
+.page{display:none}
+.page.active{display:block}
+.page-title{padding:45px 0 20px}
+.page-title small{color:var(--gold);letter-spacing:.2em}
+.page-title h1{font-size:clamp(2rem,6vw,3.8rem);margin:10px 0}
+.page-title p{color:var(--muted);max-width:700px}
+.platform-search,.formbox input,.formbox select,.formbox textarea{
+ width:100%;padding:13px;background:#0d192c;color:white;
+ border:1px solid var(--line);border-radius:8px;margin:8px 0 15px
+}
+.formbox{background:var(--panel);padding:22px;border:1px solid var(--line);
+ border-radius:14px;margin:20px 0}
+.formbox label{font-size:.9rem;color:var(--muted)}
+.rows{list-style:none;padding:0;margin:0}
+.rows li{padding:16px 0;border-top:1px solid var(--line);display:grid;gap:5px}
+.rows li:last-child{border-bottom:1px solid var(--line)}
+.rows b{color:var(--gold)}
+.rows span{color:var(--muted)}
+.account-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.account-stats article{background:var(--panel);border:1px solid var(--line);padding:20px;border-radius:12px}
+.account-stats strong{display:block;color:var(--gold);font-size:1.5rem}
+.admin-note{font-size:.85rem;color:var(--muted);border-left:2px solid var(--gold);padding:12px;margin:20px 0}
+footer{border-top:1px solid var(--line);padding:45px 0;color:var(--muted);
+ display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+@media(max-width:850px){.platform-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){
+ .platform-grid{grid-template-columns:1fr}
+ .navlinks{order:3;width:100%;overflow-x:auto}
+ .navlinks button{font-size:12px;padding:7px}
+ .hero{padding:48px 0}
+ .account-stats{grid-template-columns:1fr}
+}
+</style>
 </head>
+
 <body>
+
+<!-- ORIGINAL SS GLOBAL LOGO SYMBOL -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-lock" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5Zm-3 8V7a3 3 0 1 1 6 0v3H9Zm3 4a2 2 0 0 1 1 3.7V19h-2v-1.3A2 2 0 0 1 12 14Z"/></symbol>
-  <symbol id="i-finger" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M12 3a8 8 0 0 0-8 8v1M12 7a4 4 0 0 0-4 4v2.5c0 2-.5 3.5-1.5 5M12 7a4 4 0 0 1 4 4v1.5c0 3 .5 5 1.5 7M12 11v3c0 3-1 5-2 7M20 12v-1a8 8 0 0 0-3.5-6.6M16 16.5c.3 1.5.8 2.8 1.5 4"/></symbol>
-  <symbol id="i-file" viewBox="0 0 24 24"><path fill="currentColor" d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm7 1.5V9h5.5L13 3.5Z"/></symbol>
-  <symbol id="i-img" viewBox="0 0 24 24"><path fill="currentColor" d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm2.5 5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3ZM5 19h14v-3.5l-4-4-4 4-2-2L5 17v2Z"/></symbol>
-  <symbol id="i-vid" viewBox="0 0 24 24"><path fill="currentColor" d="M4 5h11a2 2 0 0 1 2 2v2.5l4-2.5v10l-4-2.5V17a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"/></symbol>
-  <symbol id="i-note" viewBox="0 0 24 24"><path fill="currentColor" d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0 2c-4 0-8 2-8 5v1h16v-1c0-3-4-5-8-5Z"/></symbol>
-  <symbol id="i-plus" viewBox="0 0 24 24"><path fill="currentColor" d="M11 4h2v7h7v2h-7v7h-2v-7H4v-2h7V4Z"/></symbol>
-  <symbol id="i-gear" viewBox="0 0 24 24"><path fill="currentColor" d="M10.5 2h3l.5 2.6 1.9.8 2.2-1.5 2.1 2.1-1.5 2.2.8 1.9 2.6.5v3l-2.6.5-.8 1.9 1.5 2.2-2.1 2.1-2.2-1.5-1.9.8-.5 2.6h-3l-.5-2.6-1.9-.8-2.2 1.5-2.1-2.1 1.5-2.2-.8-1.9L2 13.5v-3l2.6-.5.8-1.9-1.5-2.2 2.1-2.1 2.2 1.5 1.9-.8L10.5 2ZM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/></symbol>
-  <symbol id="i-back" viewBox="0 0 24 24"><path fill="currentColor" d="m14 5-7 7 7 7 1.4-1.4L9.8 12l5.6-5.6L14 5Z"/></symbol>
-  <symbol id="i-trash" viewBox="0 0 24 24"><path fill="currentColor" d="M9 3h6l1 2h4v2H4V5h4l1-2ZM6 9h12l-1 12H7L6 9Z"/></symbol>
-  <symbol id="i-copy" viewBox="0 0 24 24"><path fill="currentColor" d="M8 3h11a1 1 0 0 1 1 1v12h-2V5H8V3ZM5 7h10a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z"/></symbol>
-  <symbol id="i-down" viewBox="0 0 24 24"><path fill="currentColor" d="M11 3h2v9.2l3.3-3.3 1.4 1.4L12 16l-5.7-5.7 1.4-1.4L11 12.2V3ZM5 18h14v3H5v-3Z"/></symbol>
+<defs>
+<linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#FFF3C4"/>
+<stop offset=".25" stop-color="#F6CB5B"/>
+<stop offset=".55" stop-color="#C58A1E"/>
+<stop offset=".78" stop-color="#F4CF6E"/>
+<stop offset="1" stop-color="#8F5E12"/>
+</linearGradient>
+<radialGradient id="o" cx=".35" cy=".28" r=".85">
+<stop offset="0" stop-color="#3C6FA6"/>
+<stop offset=".55" stop-color="#16315A"/>
+<stop offset="1" stop-color="#091328"/>
+</radialGradient>
+<filter id="b"><feGaussianBlur stdDeviation="12"/></filter>
+
+<path id="ss" d="M277.6 499.7H355.9Q357.6 516.5 367.5 525.3Q377.4 534.1 393.3 534.1Q409.6 534.1 419.1 526.6Q428.5 519 428.5 505.7Q428.5 494.5 421 487.2Q413.5 479.9 402.5 475.2Q391.6 470.5 371.4 464.4Q342.1 455.4 323.6 446.4Q305.1 437.4 291.8 419.7Q278.5 402.1 278.5 373.7Q278.5 331.6 309 307.7Q339.5 283.8 388.6 283.8Q438.4 283.8 469 307.7Q499.5 331.6 501.6 374.1H422.1Q421.2 359.5 411.3 351.1Q401.5 342.8 386 342.8Q372.6 342.8 364.5 349.8Q356.3 356.9 356.3 370.3Q356.3 384.9 370.1 393.1Q383.8 401.2 413.1 410.7Q442.3 420.6 460.6 429.6Q478.9 438.6 492.2 455.8Q505.5 473 505.5 500.1Q505.5 525.9 492.4 547Q479.3 568.1 454.3 580.5Q429.4 593 395.4 593Q362.3 593 336.1 582.3Q309.9 571.5 294.2 550.4Q278.5 529.4 277.6 499.7ZM518.1 499.7H596.3Q598 516.5 607.9 525.3Q617.8 534.1 633.7 534.1Q650.1 534.1 659.5 526.6Q669 519 669 505.7Q669 494.5 661.5 487.2Q653.9 479.9 643 475.2Q632 470.5 611.8 464.4Q582.6 455.4 564.1 446.4Q545.6 437.4 532.2 419.7Q518.9 402.1 518.9 373.7Q518.9 331.6 549.5 307.7Q580 283.8 629 283.8Q678.9 283.8 709.4 307.7Q739.9 331.6 742.1 374.1H662.5Q661.7 359.5 651.8 351.1Q641.9 342.8 626.4 342.8Q613.1 342.8 604.9 349.8Q596.8 356.9 596.8 370.3Q596.8 384.9 610.5 393.1Q624.3 401.2 653.5 410.7Q682.8 420.6 701 429.6Q719.3 438.6 732.6 455.8Q746 473 746 500.1Q746 525.9 732.8 547Q719.7 568.1 694.8 580.5Q669.9 593 635.9 593Q602.8 593 576.5 582.3Q550.3 571.5 534.6 550.4Q518.9 529.4 518.1 499.7Z"/>
+
+<symbol id="mark" viewBox="0 0 1024 1024">
+<ellipse cx="512" cy="790" rx="260" ry="20" opacity=".45" filter="url(#b)"/>
+<circle cx="512" cy="440" r="310" fill="url(#o)"/>
+<g fill="none" stroke="#E8C06A" stroke-opacity=".4" stroke-width="3">
+<ellipse cx="512" cy="440" rx="105" ry="310"/>
+<ellipse cx="512" cy="440" rx="210" ry="310"/>
+<path d="M512 130V750"/>
+<ellipse cx="512" cy="270" rx="259" ry="18"/>
+<ellipse cx="512" cy="440" rx="310" ry="2"/>
+<ellipse cx="512" cy="610" rx="259" ry="18"/>
+</g>
+<circle cx="512" cy="440" r="310" fill="none" stroke="url(#g)" stroke-width="12"/>
+<use href="#ss" y="22" opacity=".5" filter="url(#b)"/>
+<use href="#ss" y="10" fill="#6F4510"/>
+<use href="#ss" y="5" fill="#6F4510"/>
+<use href="#ss" fill="url(#g)" stroke="#fff" stroke-opacity=".5" stroke-width="3"/>
+<text x="512" y="890" text-anchor="middle" fill="url(#g)" font-family="Arial" font-weight="bold" font-size="60" letter-spacing="5">GLOBAL</text>
+</symbol>
+</defs>
 </svg>
 
-<main id="app">
+<div id="splash" aria-hidden="true">
+ <svg id="logo" viewBox="0 0 1024 1024"><use href="#mark"/></svg>
+ <div id="skip">Tap to skip</div>
+</div>
 
-  <section id="s-start" hidden class="card">
-    <div class="logo"><svg><use href="#i-lock"/></svg></div>
-    <h1>मेरी तिजोरी</h1>
-    <p class="mute">फ़ोटो, वीडियो, फ़ाइलें और कॉन्टैक्ट, सब ताले में बंद।</p>
-    <button id="fpgo" hidden><svg><use href="#i-finger"/></svg>फिंगर लगाओ</button>
-    <button id="to-login"><svg><use href="#i-lock"/></svg>तिजोरी खोलो</button>
-    <button id="to-create" class="sec"><svg><use href="#i-plus"/></svg>नई तिजोरी बनाओ</button>
-    <p class="err" id="e-start" role="alert"></p>
-  </section>
+<header>
+ <svg viewBox="0 0 1024 1024" role="img" aria-label="SS GLOBAL"><use href="#mark"/></svg>
+ <span>SS GLOBAL</span>
+ <nav class="navlinks">
+  <button onclick="openPage('home')">Home</button>
+  <button onclick="openPage('apps')">Apps</button>
+  <button onclick="openPage('games')">Games</button>
+  <button onclick="openPage('ai')">AI</button>
+  <button onclick="openPage('models')">3D Models</button>
+  <button onclick="openPage('products')">Products</button>
+ </nav>
+ <div class="header-actions">
+  <button class="action outline" onclick="openPage('account')">Account</button>
+ </div>
+</header>
 
-  <section id="s-create" hidden class="card">
-    <h1>नई तिजोरी</h1>
-    <p class="mute">एक पिन चुनिए। पिन ऐसा रखिए जो कोई बूझ न सके।</p>
-    <div><label for="c-pin">पिन (कम से कम 6 अंक या अक्षर)</label><input id="c-pin" type="password" autocomplete="new-password"></div>
-    <div><label for="c-pin2">पिन दोबारा</label><input id="c-pin2" type="password" autocomplete="new-password"></div>
-    <label class="chk"><input type="checkbox" id="c-mine" checked><span>यह मेरा अपना फ़ोन है। फिंगर से खोलने के लिए याद रखो।</span></label>
-    <p class="err" id="e-create" role="alert"></p>
-    <button id="c-go"><svg><use href="#i-lock"/></svg>तिजोरी बनाओ</button>
-    <button class="link" data-back>पीछे जाओ</button>
-  </section>
+<main>
 
-  <section id="s-number" hidden class="card">
-    <h1>आपकी तिजोरी का नंबर</h1>
-    <div class="num" id="n-show"></div>
-    <p>यह नंबर और आपका पिन, दोनों से ही तिजोरी खुलेगी। नंबर को <b>कहीं लिख लीजिए</b>।</p>
-    <div class="row">
-      <button class="sec" id="n-copy"><svg><use href="#i-copy"/></svg>कॉपी करो</button>
-      <a class="btn sec" id="n-wa" target="_blank" rel="noopener">व्हाट्सऐप पर भेजो</a>
-    </div>
-    <p class="warn">पिन किसी को मत बताइए, और नंबर के साथ पिन मत भेजिए।</p>
-    <button id="n-done">मैंने लिख लिया</button>
-  </section>
+<section class="page active" id="home">
+ <section class="hero">
+  <div class="eyebrow">SS GLOBAL · TECHNOLOGY</div>
+  <h1>Building the future.</h1>
+  <p>Games, AI, apps and 3D models, running on the cloud.</p>
+  <button class="action primary" onclick="openPage('products')">Explore Products →</button>
+ </section>
 
-  <section id="s-login" hidden class="card">
-    <h1>तिजोरी खोलो</h1>
-    <div><label for="l-num">तिजोरी का नंबर (16 अंक)</label><input id="l-num" type="tel" inputmode="numeric" autocomplete="off" placeholder="0000 0000 0000 0000"></div>
-    <div><label for="l-pin">पिन</label><input id="l-pin" type="password" autocomplete="current-password"></div>
-    <label class="chk"><input type="checkbox" id="l-mine"><span>यह मेरा अपना फ़ोन है। अगली बार फिंगर से खोलो।</span></label>
-    <p class="mute">किसी और का फ़ोन हो तो इसे <b>खाली छोड़िए</b>। तब इस फ़ोन में कुछ भी नहीं रुकेगा।</p>
-    <p class="err" id="e-login" role="alert"></p>
-    <button id="l-go"><svg><use href="#i-lock"/></svg>खोलो</button>
-    <button class="link" data-back>पीछे जाओ</button>
-  </section>
+ <section class="platform">
+  <div class="platform-head"><div>
+   <h2>Technology Divisions</h2>
+   <p>Explore our digital product ecosystem.</p>
+  </div></div>
+  <div class="platform-grid">
+   <article class="product-card"><div class="product-icon">▣</div><h3>Applications</h3><p>Software and digital services.</p><button class="action outline" onclick="openPage('apps')">Apps Library →</button></article>
+   <article class="product-card"><div class="product-icon">◈</div><h3>Gaming</h3><p>Interactive games and experiences.</p><button class="action outline" onclick="openPage('games')">Games Library →</button></article>
+   <article class="product-card"><div class="product-icon">✳</div><h3>Artificial Intelligence</h3><p>Models, assistants and AI tools.</p><button class="action outline" onclick="openPage('ai')">AI Library →</button></article>
+   <article class="product-card"><div class="product-icon">⬡</div><h3>3D Models</h3><p>Characters, vehicles and environments.</p><button class="action outline" onclick="openPage('models')">3D Library →</button></article>
+   <article class="product-card"><div class="product-icon">◇</div><h3>All Products</h3><p>Browse the company catalog.</p><button class="action outline" onclick="openPage('products')">Product Catalog →</button></article>
+   <article class="product-card"><div class="product-icon">⚙</div><h3>Admin Studio</h3><p>Catalog management preview.</p><button class="action outline" onclick="openPage('admin')">Admin Studio →</button></article>
+  </div>
+ </section>
 
-  <section id="s-vault" hidden>
-    <div class="top">
-      <h1 id="v-title">फ़ाइलें</h1>
-      <button class="sec" id="v-lock"><svg><use href="#i-lock"/></svg><span id="v-locktxt">बंद करो</span></button>
-    </div>
-    <p class="warn" id="v-guest" style="margin-top:12px" hidden>यह दूसरे का फ़ोन है। काम होने पर <b>"इस फ़ोन से हटाओ"</b> दबाइए।</p>
-    <div id="prog" hidden class="card" style="margin-top:12px"><p id="prog-t" class="mute"></p><div class="bar"><i id="prog-b"></i></div></div>
-    <div id="pane-file" class="list" style="margin-top:16px"></div>
-    <div id="pane-note" class="list" style="margin-top:16px" hidden></div>
-    <div id="pane-set" style="margin-top:16px;display:flex;flex-direction:column;gap:14px" hidden>
-      <div class="card">
-        <h2>तिजोरी का नंबर</h2>
-        <div class="num" id="set-num" hidden></div>
-        <button class="sec" id="set-numbtn">नंबर दिखाओ</button>
-      </div>
-      <div class="card" id="set-fp">
-        <h2>फिंगर लॉक</h2>
-        <p class="mute" id="fp-state"></p>
-        <button id="fp-on"><svg><use href="#i-finger"/></svg>इस फ़ोन पर फिंगर चालू करो</button>
-        <button class="bad" id="fp-off" hidden>इस फ़ोन से फिंगर हटाओ</button>
-        <p class="err" id="e-fp" role="alert"></p>
-      </div>
-      <div class="card">
-        <h2>पिन बदलो</h2>
-        <div><label for="p-old">पुराना पिन</label><input id="p-old" type="password" autocomplete="current-password"></div>
-        <div><label for="p-new">नया पिन (कम से कम 6)</label><input id="p-new" type="password" autocomplete="new-password"></div>
-        <p class="err" id="e-pin" role="alert"></p>
-        <button id="p-go">पिन बदलो</button>
-      </div>
-      <div class="card">
-        <h2>इस फ़ोन से हटाओ</h2>
-        <p class="mute">इस फ़ोन से तिजोरी की सारी याद मिट जाएगी। तिजोरी इंटरनेट पर सुरक्षित रहेगी।</p>
-        <button class="sec" id="wipe-btn">इस फ़ोन से हटाओ</button>
-      </div>
-      <div class="card">
-        <h2>तिजोरी हमेशा के लिए मिटाओ</h2>
-        <p class="mute">इंटरनेट से सारा सामान मिट जाएगा। वापस नहीं आएगा।</p>
-        <button class="bad" id="kill-btn">तिजोरी मिटाओ</button>
-        <p class="err" id="e-kill" role="alert"></p>
-      </div>
-    </div>
-  </section>
+ <section class="platform">
+  <h2>Featured Project</h2>
+  <ul class="rows">
+   <li><b>Project Tijori</b><span>A safe place for your important documents. Log them once, find them anytime.</span><a href="tijori/">Open Tijori →</a></li>
+  </ul>
+ </section>
+</section>
+
+<section class="page" id="apps">
+ <div class="page-title"><small>SOFTWARE</small><h1>Apps Library</h1><p>Applications and software products from SS GLOBAL.</p></div>
+ <div id="appsGrid" class="platform-grid"></div>
+</section>
+
+<section class="page" id="games">
+ <div class="page-title"><small>INTERACTIVE ENTERTAINMENT</small><h1>Games Library</h1><p>Browse titles by genre.</p></div>
+ <div class="library-tabs">
+  <button class="active" onclick="setGameFilter('All',this)">All</button>
+  <button onclick="setGameFilter('2D',this)">2D</button>
+  <button onclick="setGameFilter('3D',this)">3D</button>
+  <button onclick="setGameFilter('Action',this)">Action</button>
+  <button onclick="setGameFilter('Racing',this)">Racing</button>
+  <button onclick="setGameFilter('Adventure',this)">Adventure</button>
+  <button onclick="setGameFilter('Simulation',this)">Simulation</button>
+ </div>
+ <div id="gamesGrid" class="platform-grid"></div>
+</section>
+
+<section class="page" id="ai">
+ <div class="page-title"><small>INTELLIGENCE</small><h1>AI Library</h1><p>Models, research, agents, creative generation and AI tools.</p></div>
+ <div id="aiGrid" class="platform-grid"></div>
+</section>
+
+<section class="page" id="models">
+ <div class="page-title"><small>3D CONTENT</small><h1>3D Models Library</h1><p>Digital assets for games and applications.</p></div>
+ <div class="library-tabs">
+  <button class="active" onclick="setModelFilter('All',this)">All</button>
+  <button onclick="setModelFilter('Characters',this)">Characters</button>
+  <button onclick="setModelFilter('Vehicles',this)">Vehicles</button>
+  <button onclick="setModelFilter('Buildings',this)">Buildings</button>
+  <button onclick="setModelFilter('Animals',this)">Animals</button>
+  <button onclick="setModelFilter('Environment',this)">Environment</button>
+  <button onclick="setModelFilter('Assets',this)">Assets</button>
+ </div>
+ <div id="modelsGrid" class="platform-grid"></div>
+</section>
+
+<section class="page" id="products">
+ <div class="page-title"><small>ECOSYSTEM</small><h1>Product Catalog</h1><p>Released, featured and upcoming products.</p></div>
+ <input class="platform-search" id="catalogSearch" placeholder="Search products..." oninput="renderCatalog()">
+ <div class="library-tabs">
+  <button class="active" onclick="setStatus('All',this)">All</button>
+  <button onclick="setStatus('Featured',this)">Featured</button>
+  <button onclick="setStatus('Released',this)">Released</button>
+  <button onclick="setStatus('Upcoming',this)">Upcoming</button>
+ </div>
+ <div id="catalogGrid" class="platform-grid"></div>
+</section>
+
+<section class="page" id="account">
+ <div class="page-title"><small>WORKSPACE</small><h1>Account</h1><p>Your saved products.</p></div>
+ <div class="account-stats"><article><strong id="savedNumber">0</strong>Favorites</article><article><strong>Local</strong>Demo profile</article><article><strong>Private</strong>Backend not connected</article></div>
+ <h2>Saved Products</h2><div id="savedGrid" class="platform-grid"></div>
+ <div class="admin-note">Real signup, secure login and cloud synchronization require backend authentication.</div>
+</section>
+
+<section class="page" id="admin">
+ <div class="page-title"><small>MANAGEMENT</small><h1>Admin Studio</h1><p>Catalog management prototype.</p></div>
+ <div class="admin-note">This demo is not protected by admin authentication. Do not use it for public production administration.</div>
+ <form class="formbox" onsubmit="addProduct(event)">
+  <h2>Add Catalog Entry</h2>
+  <label>Product Name</label><input id="prodName" required>
+  <label>Division</label><select id="prodType"><option>Apps</option><option>Games</option><option>AI</option><option>3D Models</option><option>Products</option></select>
+  <label>Category</label><input id="prodCategory" placeholder="Category">
+  <label>Status</label><select id="prodStatus"><option>Featured</option><option>Released</option><option>Upcoming</option></select>
+  <label>Description</label><textarea id="prodDesc" rows="3"></textarea>
+  <button class="action primary">Add Product</button>
+ </form>
+ <h2>Catalog Management</h2><div id="adminGrid" class="platform-grid"></div>
+</section>
+
+<section class="page" id="about">
+ <div class="page-title"><small>COMPANY</small><h1>SS GLOBAL</h1><p>Building technology experiences across gaming, AI, applications, 3D creation and cloud infrastructure.</p></div>
+ <ul class="rows">
+  <li><b>Gaming</b><span>Interactive entertainment.</span></li>
+  <li><b>AI</b><span>Models, assistants and research.</span></li>
+  <li><b>Apps</b><span>Web and mobile software.</span></li>
+  <li><b>3D Models</b><span>Assets and digital content.</span></li>
+  <li><b>Cloud</b><span>Infrastructure and services.</span></li>
+ </ul>
+</section>
+
 </main>
 
-<input type="file" id="picker" multiple hidden>
-<button class="fab" id="fab" hidden><svg><use href="#i-plus"/></svg><span id="fabt">जोड़ो</span></button>
+<footer>
+ <div><strong>SS GLOBAL</strong><br>Building the future.</div>
+ <div><a href="#" onclick="openPage('about')">Company</a> · <a href="#" onclick="openPage('products')">Products</a> · <a href="#" onclick="openPage('account')">Account</a></div>
+ <div>© 2026 SS GLOBAL</div>
+</footer>
 
-<nav class="tabs" id="tabs" hidden>
-  <button data-t="file" aria-selected="true"><svg><use href="#i-file"/></svg>फ़ाइलें</button>
-  <button data-t="note" aria-selected="false"><svg><use href="#i-note"/></svg>कॉन्टैक्ट/नोट</button>
-  <button data-t="set" aria-selected="false"><svg><use href="#i-gear"/></svg>सेटिंग</button>
-</nav>
+<script>
+const initialProducts=[
+{name:"Project Tijori",type:"Apps",category:"Utility",status:"Featured",desc:"Document organization project"},
+{name:"SS Engine",type:"Apps",category:"Creative Tools",status:"Upcoming",desc:"Creative development platform"},
+{name:"Mobile Applications",type:"Apps",category:"Software",status:"Upcoming",desc:"Mobile software ecosystem"},
+{name:"2D Arcade",type:"Games",category:"2D",status:"Upcoming",desc:"Arcade game concept"},
+{name:"3D World",type:"Games",category:"3D",status:"Upcoming",desc:"Interactive 3D world"},
+{name:"Action Game",type:"Games",category:"Action",status:"Upcoming",desc:"Action gameplay concept"},
+{name:"Racing",type:"Games",category:"Racing",status:"Upcoming",desc:"Driving game concept"},
+{name:"Adventure",type:"Games",category:"Adventure",status:"Upcoming",desc:"Adventure game concept"},
+{name:"Simulation",type:"Games",category:"Simulation",status:"Upcoming",desc:"Simulation experience"},
+{name:"SS Chat",type:"AI",category:"Chat",status:"Upcoming",desc:"Conversational AI concept"},
+{name:"SS Research",type:"AI",category:"Research",status:"Upcoming",desc:"Research assistant concept"},
+{name:"SS Agents",type:"AI",category:"Agents",status:"Upcoming",desc:"Agent platform concept"},
+{name:"Image Generation",type:"AI",category:"Image Generation",status:"Upcoming",desc:"Image generation concept"},
+{name:"AI Models",type:"AI",category:"Models",status:"Upcoming",desc:"Model development division"},
+{name:"AI Tools",type:"AI",category:"Tools",status:"Upcoming",desc:"AI utility collection"},
+{name:"Characters",type:"3D Models",category:"Characters",status:"Upcoming",desc:"Character assets"},
+{name:"Vehicles",type:"3D Models",category:"Vehicles",status:"Upcoming",desc:"Vehicle assets"},
+{name:"Buildings",type:"3D Models",category:"Buildings",status:"Upcoming",desc:"Building assets"},
+{name:"Animals",type:"3D Models",category:"Animals",status:"Upcoming",desc:"Animal assets"},
+{name:"Environment",type:"3D Models",category:"Environment",status:"Upcoming",desc:"Environment assets"},
+{name:"Asset Library",type:"3D Models",category:"Assets",status:"Upcoming",desc:"Reusable digital assets"}
+];
 
-<div class="sheet" id="sheet" hidden><main id="sheetbody"></main></div>
-<div class="toast" id="toast" hidden role="status"></div>
+let products;
+let favorites;
+try{
+ products=JSON.parse(localStorage.getItem("ssglobal_catalog"))||initialProducts;
+ favorites=JSON.parse(localStorage.getItem("ssglobal_favorites"))||[];
+}catch(e){products=initialProducts;favorites=[]}
+let catalogStatus="All",gameGenre="All",modelCategory="All";
 
-<script type="module" src="app.js"></script>
-</body>
-                                                   </html>
+function safeText(v){
+ return String(v||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function saveData(){
+ try{
+ localStorage.setItem("ssglobal_catalog",JSON.stringify(products));
+ localStorage.setItem("ssglobal_favorites",JSON.stringify(favorites));
+ }catch(e){}
+}
+function openPage(id){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ const target=document.getElementById(id);
+ if(target)target.classList.add("active");
+ renderAll();
