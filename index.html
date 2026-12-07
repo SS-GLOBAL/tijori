@@ -368,4 +368,17 @@ function openPage(id){
  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
  const target=document.getElementById(id);
  if(target)target.classList.add("active");
- renderAll();
+ renderAll();  <script>
+(function(){
+ function done(){
+  document.documentElement.classList.add('ready');
+  var s=document.getElementById('splash');
+  if(s)s.classList.add('out');
+ }
+ addEventListener('DOMContentLoaded',function(){
+  var s=document.getElementById('splash');
+  if(s)s.addEventListener('click',done);
+  setTimeout(done,3500);
+ });
+})();
+</script>
